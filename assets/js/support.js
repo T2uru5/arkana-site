@@ -29,7 +29,7 @@
 
   function renderItem(it) {
     var li = el("li", "need");
-    li.appendChild(el("h4", "", it.title));
+    li.appendChild(el("h3", "", it.title));
     li.appendChild(el("p", "", it.why));
     var meta = el("div", "meta");
     var a = amountText(it);
@@ -97,7 +97,7 @@
       if (!rs.length) { list.appendChild(el("li", "", "Отчётов пока нет. Они будут появляться здесь.")); return; }
       rs.forEach(function (r) {
         var li = el("li");
-        var ok = r.url && (isHttps(r.url) || (!/^[a-z][a-z0-9+.-]*:/i.test(r.url)));
+        var ok = typeof r.url === "string" && (isHttps(r.url) && /^https:\/\//i.test(r.url) || /^(?![a-z][a-z0-9+.-]*:)(?!\/\/)(?!\\)[^\s]+$/i.test(r.url));
         if (ok) { var a = el("a", "", r.title || r.period); a.href = r.url; li.appendChild(a); }
         else li.appendChild(el("span", "", r.title || r.period));
         if (r.period) li.appendChild(el("span", "", " · " + r.period));

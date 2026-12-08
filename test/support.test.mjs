@@ -31,7 +31,8 @@ test("config: card is 16 digits, Luhn-valid, name present", () => {
 
 test("config: CARD_SHA256 (if set by the owner) matches the card", () => {
   const want = (process.env.CARD_SHA256 || "").trim().toLowerCase();
-  if (!want) return;
+  if (!want && process.env.CI) assert.fail("CARD_SHA256 is not set in CI: the card hash check would be skipped. Owner: set the repository variable (see .github/PAYMENT_DETAILS_CHECKLIST.md).");
+  if (!want) { console.warn("WARNING: CARD_SHA256 not set, card hash check SKIPPED"); return; }
   assert.equal(createHash("sha256").update(cfg.CARD_NUMBER).digest("hex"), want, "card number differs from owner's hash");
 });
 
@@ -121,4 +122,29 @@ test("support pages do not name the company in the footer", () => {
 
 test("tax promise is tracked in the lawyer TODO", () => {
   assert.match(read(".github/TODO_LAWYER.md"), /налог/i);
+});
+
+test("no other card-like number anywhere outside data/config.json", () => {
+  const re = /\d(?:[ \u00a0-]?\d){12,18}/g;
+  for (const f of textFiles) {
+    const rel = relative(root, f);
+    if (rel === "data/config.json" || rel.startsWith("test/")) continue;
+    const m = readFileSync(f, "utf8").match(re);
+    assert.ok(!m, `${rel} has a card-like number: ${m}`);
+  }
+});
+
+test("support JS has no long numeric literals (no hard-coded card)", () => {
+  const js = read("assets/js/support.js").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.ok(!/\d{9,}/.test(js), "long digit run in support.js");
+});
+
+test("reports link filter rejects protocol-relative and script URLs", () => {
+  const js = read("assets/js/support.js");
+  const line = js.split("\n").find((l) => l.includes("var ok ="));
+  const ok = new Function("r", "isHttps", line.replace("var ok =", "return") )
+  const isHttps = (u) => { try { return new URL(u, "https://x.test/").protocol === "https:"; } catch { return false; } };
+  const check = (u) => ok({ url: u }, isHttps);
+  for (const bad of ["//evil.example/x", "javascript:alert(1)", "data:text/html,x", "http://x.test", "\\\\evil"]) assert.ok(!check(bad), bad);
+  for (const good of ["https://x.test/r", "reports/2026-12.html", "../reports/a.pdf"]) assert.ok(check(good), good);
 });
