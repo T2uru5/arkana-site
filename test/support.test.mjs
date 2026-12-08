@@ -49,7 +49,7 @@ test("card number and recipient name appear only in data/config.json", () => {
 test("items: valid statuses, amounts and receipt links", () => {
   const d = json("data/items.json");
   const all = [...d.items, d.long_term];
-  assert.ok(d.items.length >= 13);
+  assert.ok(d.items.length >= 17);
   const ids = new Set();
   for (const it of all) {
     assert.ok(it.id && !ids.has(it.id), "unique id"); ids.add(it.id);
@@ -113,4 +113,12 @@ test("key claims are present in the page", () => {
 
 test("main page links to the support page", () => {
   assert.match(read("index.html"), /href="support\/"/);
+});
+
+test("support pages do not name the company in the footer", () => {
+  for (const t of pageTexts) assert.ok(!/Whirle/i.test(t));
+});
+
+test("tax promise is tracked in the lawyer TODO", () => {
+  assert.match(read(".github/TODO_LAWYER.md"), /налог/i);
 });

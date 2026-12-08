@@ -1,21 +1,151 @@
 {
   "_help": "Суммы и статусы меняются только здесь. status: needed (нужно) | collected (собрано) | bought (куплено). amount_kzt: число в тенге или null. amount_text: готовая подпись суммы (если не в тенге). approx: true добавляет знак «≈». Если суммы нет, на странице будет «уточняется». receipt_url: ссылка https на чек или null.",
   "items": [
-    {"id":"laptop","title":"Рабочий ноутбук MacBook Pro 14\"","why":"Основной рабочий ноутбук для разработки: не менее 24 ГБ оперативной памяти.","amount_kzt":1300000,"approx":true,"status":"needed","receipt_url":null},
-    {"id":"models","title":"Оплата моделей ИИ","why":"Обращения к ИИ-моделям при разработке и проверке продукта.","amount_kzt":null,"status":"needed","receipt_url":null},
-    {"id":"devtools","title":"Подписки на инструменты разработки","why":"Программные инструменты, без которых разработка идёт медленнее.","amount_kzt":null,"status":"needed","receipt_url":null},
-    {"id":"mobile-accounts","title":"Аккаунты разработчика Apple и Google Play","why":"Задел на будущее, на мобильную версию. Сейчас мобильной версии нет.","amount_text":"≈ $99 в год (Apple) и ≈ $25 разово (Google Play)","status":"needed","receipt_url":null},
-    {"id":"domains","title":"Два домена","why":"Адреса проекта в интернете.","amount_kzt":null,"status":"needed","receipt_url":null},
-    {"id":"hosting-mail","title":"Хостинг и рабочая почта","why":"Размещение сайта и почта проекта на своём домене.","amount_kzt":null,"status":"needed","receipt_url":null},
-    {"id":"windows-laptop","title":"Тестовый ноутбук на Windows","why":"Чтобы проверять установку и работу приложения на Windows на реальном устройстве.","amount_kzt":null,"status":"needed","receipt_url":null},
-    {"id":"windows-signing","title":"Подпись установщика Windows","why":"Чтобы система не предупреждала пользователя о неизвестном издателе при установке.","amount_kzt":null,"status":"needed","receipt_url":null},
-    {"id":"legal-accounting","title":"Юрист и бухгалтер","why":"Документы, учёт и отчётность.","amount_kzt":null,"status":"needed","receipt_url":null},
-    {"id":"trademark","title":"Регистрация товарного знака ARKANA","why":"Закрепить название проекта.","amount_kzt":null,"status":"needed","receipt_url":null},
-    {"id":"security-audit","title":"Проверка безопасности перед пилотами","why":"Независимая проверка приложения до того, как им начнут пользоваться другие.","amount_kzt":null,"status":"needed","receipt_url":null},
-    {"id":"kazakh-speaker","title":"Носитель казахского языка","why":"Перевод и проверка интерфейса на казахском языке.","amount_kzt":null,"status":"needed","receipt_url":null},
-    {"id":"taxes","title":"Налоги с поддержки","why":"Налоги с полученных средств будут уплачены.","amount_kzt":null,"status":"needed","receipt_url":null}
+    {
+      "id": "laptop",
+      "title": "Рабочий ноутбук MacBook Pro 14\"",
+      "why": "Основной рабочий ноутбук для разработки: не менее 24 ГБ оперативной памяти.",
+      "amount_kzt": 1300000,
+      "approx": true,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "models",
+      "title": "Оплата моделей ИИ",
+      "why": "Обращения к ИИ-моделям при разработке и проверке продукта.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "devtools",
+      "title": "Подписки на инструменты разработки",
+      "why": "Программные инструменты, без которых разработка идёт медленнее.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "mobile-accounts",
+      "title": "Аккаунты разработчика Apple и Google Play",
+      "why": "Задел на будущее, на мобильную версию. Сейчас мобильной версии нет.",
+      "amount_text": "≈ $99 в год (Apple) и ≈ $25 разово (Google Play)",
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "domains",
+      "title": "Два домена",
+      "why": "Адреса проекта в интернете.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "hosting-mail",
+      "title": "Хостинг и рабочая почта",
+      "why": "Размещение сайта и почта проекта на своём домене.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "windows-laptop",
+      "title": "Тестовый ноутбук на Windows",
+      "why": "Чтобы проверять установку и работу приложения на Windows на реальном устройстве.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "windows-signing",
+      "title": "Подпись установщика Windows",
+      "why": "Чтобы система не предупреждала пользователя о неизвестном издателе при установке.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "legal-accounting",
+      "title": "Юрист и бухгалтер",
+      "why": "Договоры, учёт и отчётность, бухгалтерская программа и юридическая проверка документов поддержки (условия и политика конфиденциальности).",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "trademark",
+      "title": "Регистрация товарного знака ARKANA",
+      "why": "Закрепить название проекта.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "security-audit",
+      "title": "Проверка безопасности перед пилотами",
+      "why": "Независимая проверка приложения до того, как им начнут пользоваться другие.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "kazakh-speaker",
+      "title": "Носитель казахского языка",
+      "why": "Перевод и проверка интерфейса на казахском языке.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "security-keys",
+      "title": "Аппаратные ключи 2FA (2 шт.) и менеджер паролей",
+      "why": "Защита аккаунтов проекта и реквизитов: двухфакторная аутентификация на ключах и хранение паролей.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "test-phones",
+      "title": "Тестовый смартфон (iPhone и Android)",
+      "why": "На будущее, для мобильной версии. Сейчас мобильной версии нет.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "bank-fees",
+      "title": "Банковские комиссии и конвертация",
+      "why": "Часть расходов (подписки, аккаунты разработчика) оплачивается в долларах, при этом банк берёт комиссию и конвертирует валюту.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "reserve",
+      "title": "Резерв на непредвиденное",
+      "why": "Процент от собранного. О расходовании резерва будет отчёт.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    },
+    {
+      "id": "taxes",
+      "title": "Налоги с поддержки",
+      "why": "Налоги с полученных средств будут уплачены.",
+      "amount_kzt": null,
+      "status": "needed",
+      "receipt_url": null
+    }
   ],
   "long_term": {
-    "id":"server","title":"Собственный сервер","why":"Сервер, GPU, стойка и помещение. Это отдалённая цель, а не ближайший расход.","amount_kzt":90000000,"approx":true,"status":"needed","receipt_url":null
+    "id": "server",
+    "title": "Собственный сервер",
+    "why": "Сервер, GPU, стойка и помещение. Это отдалённая цель, а не ближайший расход.",
+    "amount_kzt": 90000000,
+    "approx": true,
+    "status": "needed",
+    "receipt_url": null
   }
 }
