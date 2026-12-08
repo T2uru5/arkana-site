@@ -1,0 +1,7 @@
+# Changes to payment details and the support page need the owner's review.
+/data/config.json        @T2uru5
+/data/items.json         @T2uru5
+/data/supporters.json    @T2uru5
+/support/                @T2uru5
+/assets/js/              @T2uru5
+/.github/                @T2uru5

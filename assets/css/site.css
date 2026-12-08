@@ -120,3 +120,7 @@ figure img{display:block}
 .grid>*,figure{min-width:0}
 .hint{display:none}
 @media (max-width:639px){.hint{display:inline}}
+
+/* support button (nav + contact) */
+nav.main a.support{border:1px solid var(--gold);color:var(--on-dark);font-weight:700}
+nav.main a.support:hover{background:rgba(198,161,91,.18)}
