@@ -37,18 +37,21 @@ test("css: round fixed button, hidden by default, focus ring, safe-area, no layo
   const css = read("assets/css/totop.css");
   assert.match(css, /\.to-top\{position:fixed;/);
   assert.match(css, /border-radius:50%/);
-  assert.match(css, /opacity:0;visibility:hidden/);
+  assert.match(css, /opacity:0;pointer-events:none/);
+  assert.match(css, /\.to-top\.show,\.to-top:focus-visible\{opacity:1;pointer-events:auto/);
   assert.match(css, /\.to-top:focus-visible\{outline:/);
   assert.match(css, /env\(safe-area-inset-bottom/);
   assert.match(css, /@media print\{\.to-top\{display:none\}\}/);
   assert.match(css, /width:44px;height:44px/);
 });
 
-test("js: smooth scroll honours prefers-reduced-motion, appears after one screen, passive listener", () => {
+test("js: variant A (scroll up or page end, never while reading down), smooth scroll honours prefers-reduced-motion, passive listener", () => {
   const js = read("assets/js/totop.js");
   assert.match(js, /prefers-reduced-motion: reduce/);
   assert.match(js, /behavior: reduce\.matches \? "auto" : "smooth"/);
   assert.match(js, /y > window\.innerHeight/);
+  assert.match(js, /past && \(up >= UP_SHOW \|\| nearEnd\)/);
+  assert.match(js, /if \(dy < 0\) up \+= -dy; else if \(dy > 0\) up = 0;/);
   assert.match(js, /passive: true/);
   assert.ok(!/innerHTML|eval\(|document\.write/.test(js));
 });
