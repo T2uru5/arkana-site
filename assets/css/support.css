@@ -1,0 +1,55 @@
+/* Support page. Uses the tokens from site.css. No external requests. */
+.support-hero .lead+.lead{margin-top:12px}
+.more{margin-top:28px}
+.more summary{list-style:none;cursor:pointer}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:" \25BE"}
+.more[open] summary::after{content:" \25B4"}
+.more-body{margin-top:24px;border-left:4px solid var(--gold);padding-left:22px}
+.more-body p{max-width:42em}
+.sign{font-family:var(--serif);font-weight:600}
+.about p{max-width:44em}
+
+.sub{font-size:24px;margin-top:44px}
+.needs,.plain{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.need{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:start}
+.need>*{min-width:0}
+.need h3{font-family:var(--serif);font-size:21px;line-height:1.25;margin:0}
+.need p{margin:0;color:var(--ink-2);grid-column:1}
+.need .meta{grid-column:2;grid-row:1 / span 2;text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.need .sum{font-weight:700;font-size:20px;white-space:nowrap}
+.need .sum.tbd{font-weight:400;color:var(--ink-2)}
+.need .receipt{font-size:17px;color:var(--gold-ink);text-underline-offset:4px}
+.badge{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:20px;border:1px solid var(--line);color:var(--ink-2)}
+.badge.collected{background:#E9F1E4;border-color:#9DB58F;color:#2F4A22}
+.badge.bought{background:var(--graphite);border-color:var(--graphite);color:#fff}
+@media (max-width:640px){
+  .need{grid-template-columns:minmax(0,1fr)}
+  .need .sum{white-space:normal}
+  .need .meta{grid-column:1;grid-row:auto;text-align:left;align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:8px 14px;align-items:center}
+}
+.small-light{font-size:16px;color:var(--ink-2)}
+
+.only-kaspi{font-family:var(--serif);font-weight:700;font-size:clamp(24px,3.4vw,36px);line-height:1.25;max-width:22em;margin:28px 0 0;color:var(--on-dark)}
+.pay{margin-top:32px;background:#17294a;border:1px solid #2a4068;border-radius:18px;padding:28px;max-width:640px}
+.pay dl{margin:0;display:grid;gap:20px}
+.pay dt{color:var(--on-dark-2);font-size:16px}
+.pay dd{margin:4px 0 0;font-size:22px;font-weight:700;overflow-wrap:anywhere}
+.pay .card-no{font-size:clamp(24px,5vw,34px);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.pay .btn{margin-top:26px;cursor:pointer;font-family:inherit}
+.pay .btn[disabled]{opacity:.5;cursor:not-allowed}
+.copy-status{min-height:1.6em;margin:12px 0 0;color:#E7C985}
+.pay-notes{margin:28px 0 0;padding-left:1.2em;max-width:40em;color:var(--on-dark-2)}
+.pay-notes li{margin-bottom:8px}
+.loading{color:var(--ink-2);font-style:italic}
+.dark .loading{color:var(--on-dark-2)}
+.error{color:#7a1f1f;font-weight:700}
+.dark .error{color:#FFB4A8}
+
+.plain li{padding:6px 0}
+.names{display:flex;flex-wrap:wrap;gap:10px}
+.names li{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 16px}
+.intro a,.about a,.small a,.small-light a{text-underline-offset:4px}
+.docs a{color:var(--on-dark)}
+
+.draft-banner{background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:14px 18px;color:var(--ink);margin:0 0 28px;max-width:44em}
