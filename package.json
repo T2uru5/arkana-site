@@ -2,5 +2,8 @@
   "name": "arkana-site",
   "private": true,
   "description": "Static site. No dependencies. Tests use the built-in node:test.",
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "test": "node --test",
+    "verify": "node scripts/verify.mjs"
+  }
 }

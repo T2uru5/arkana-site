@@ -112,9 +112,6 @@ test("key claims are present in the page", () => {
   assert.match(t, /Читать полностью/);
 });
 
-test("main page links to the support page", () => {
-  assert.match(read("index.html"), /href="support\/"/);
-});
 
 test("support pages do not name the company in the footer", () => {
   for (const t of pageTexts) assert.ok(!/Whirle/i.test(t));
@@ -147,4 +144,19 @@ test("reports link filter rejects protocol-relative and script URLs", () => {
   const check = (u) => ok({ url: u }, isHttps);
   for (const bad of ["//evil.example/x", "javascript:alert(1)", "data:text/html,x", "http://x.test", "\\\\evil"]) assert.ok(!check(bad), bad);
   for (const good of ["https://x.test/r", "reports/2026-12.html", "../reports/a.pdf"]) assert.ok(check(good), good);
+});
+
+test("RU and EN: gold support button in the header and in the hero, pointing to /support/", () => {
+  for (const [file, href, label] of [["index.html", "support/", "Поддержать проект"], ["en/index.html", "../support/", "Support the project"]]) {
+    const t = read(file);
+    const header = t.slice(t.indexOf("<header"), t.indexOf("</header>"));
+    assert.match(header, new RegExp(`<a class="cta" href="${href.replace(/\./g, "\\.")}"[^>]*>${label}</a>`), `${file}: header button`);
+    assert.match(t, new RegExp(`<a class="btn primary" href="${href.replace(/\./g, "\\.")}"[^>]*>${label}</a>`), `${file}: hero button`);
+  }
+});
+
+test("header button is gold and does not overflow the first row rules", () => {
+  const css = read("assets/css/site.css");
+  assert.match(css, /\.cta\{[^}]*background:var\(--gold\)/);
+  assert.match(css, /@media \(max-width:820px\)\{[^@]*\.cta\{margin-left:auto/);
 });
