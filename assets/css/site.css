@@ -27,7 +27,7 @@ a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
 
 /* header */
-header.top{position:sticky;top:0;z-index:50;background:rgba(26,29,35,.97);color:var(--on-dark);border-bottom:1px solid #2c313b}
+header.top{position:sticky;top:0;z-index:50;background:var(--graphite);color:var(--on-dark);border-bottom:1px solid #2c313b}
 .bar{display:flex;align-items:center;gap:24px;min-height:68px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:.14em;font-size:19px}
 .brand img{width:34px;height:34px;border-radius:8px}
