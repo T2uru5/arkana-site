@@ -1,5 +1,15 @@
 {
-  "_help": "Суммы и статусы меняются только здесь. status: needed (нужно) | collected (собрано) | bought (куплено). amount_kzt: число в тенге или null. amount_text: готовая подпись суммы (если не в тенге). approx: true добавляет знак «≈». Если суммы нет, на странице будет «уточняется». receipt_url: ссылка https на чек или null.",
+  "_help": "Суммы и статусы меняются только здесь. status: needed (нужно) | collected (собрано) | bought (куплено). received: то, что уже получено в поддержку (status received, без суммы). amount_kzt: число в тенге или null. amount_text: готовая подпись суммы (если не в тенге). approx: true добавляет знак «≈». Если суммы нет, на странице будет «уточняется». receipt_url: ссылка https на чек или null.",
+  "received": [
+    {
+      "id": "laptop-gift",
+      "title": "Рабочий ноутбук MacBook",
+      "why": "Подарен компанией Яндекс Казахстан. Спасибо!",
+      "amount_kzt": null,
+      "status": "received",
+      "receipt_url": null
+    }
+  ],
   "items": [
     {
       "id": "models",

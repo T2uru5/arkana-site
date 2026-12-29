@@ -20,8 +20,12 @@
 .need .sum{font-weight:700;font-size:20px;white-space:nowrap}
 .need .sum.tbd{font-weight:400;color:var(--ink-2)}
 .need .receipt{font-size:17px;color:var(--gold-ink);text-underline-offset:4px}
+.got{background:#fff;border:2px solid var(--gold);border-radius:22px;padding:22px;margin-top:28px}
+.got h3{font-family:var(--serif);font-size:24px;line-height:1.25;margin:0}
+.got .needs{margin-top:14px}
 .badge{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:20px;border:1px solid var(--line);color:var(--ink-2)}
 .badge.collected{background:#E9F1E4;border-color:#9DB58F;color:#2F4A22}
+.badge.received{background:#E9F1E4;border-color:#9DB58F;color:#2F4A22}
 .badge.bought{background:var(--graphite);border-color:var(--graphite);color:#fff}
 @media (max-width:640px){
   .need{grid-template-columns:minmax(0,1fr)}
