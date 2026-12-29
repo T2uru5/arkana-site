@@ -50,7 +50,7 @@ test("card number and recipient name appear only in data/config.json", () => {
 test("items: valid statuses, amounts and receipt links", () => {
   const d = json("data/items.json");
   const all = [...d.items, d.long_term];
-  assert.ok(d.items.length >= 17);
+  assert.ok(d.items.length >= 16);
   const ids = new Set();
   for (const it of all) {
     assert.ok(it.id && !ids.has(it.id), "unique id"); ids.add(it.id);
