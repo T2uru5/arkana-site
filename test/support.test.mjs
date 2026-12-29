@@ -49,13 +49,14 @@ test("card number and recipient name appear only in data/config.json", () => {
 
 test("items: valid statuses, amounts and receipt links", () => {
   const d = json("data/items.json");
-  const all = [...d.items, d.long_term];
+  const all = [...d.items, d.long_term, ...d.received];
   assert.ok(d.items.length >= 16);
   const ids = new Set();
   for (const it of all) {
     assert.ok(it.id && !ids.has(it.id), "unique id"); ids.add(it.id);
     assert.ok(it.title && it.why);
-    assert.ok(["needed", "collected", "bought"].includes(it.status), it.id);
+    assert.ok(["needed", "collected", "bought", "received"].includes(it.status), it.id);
+    assert.equal(it.status === "received", d.received.includes(it), `${it.id}: status received only in the received list`);
     assert.ok(it.amount_kzt === null || it.amount_kzt === undefined || (typeof it.amount_kzt === "number" && it.amount_kzt > 0), it.id);
     if (it.receipt_url) assert.match(it.receipt_url, /^https:\/\//);
     if (it.status === "bought") assert.ok(it.receipt_url, `${it.id}: bought needs a receipt link`);

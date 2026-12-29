@@ -2,7 +2,7 @@
    Card details live only in data/config.json. No external requests, no storage, no cookies. */
 (function () {
   "use strict";
-  var STATUS = { needed: "Нужно", collected: "Собрано", bought: "Куплено" };
+  var STATUS = { needed: "Нужно", collected: "Собрано", bought: "Куплено", received: "Получено" };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -33,7 +33,7 @@
     li.appendChild(el("p", "", it.why));
     var meta = el("div", "meta");
     var a = amountText(it);
-    meta.appendChild(el("span", "sum" + (a.tbd ? " tbd" : ""), a.t));
+    if (it.status !== "received") meta.appendChild(el("span", "sum" + (a.tbd ? " tbd" : ""), a.t));
     var st = STATUS[it.status] ? it.status : "needed";
     meta.appendChild(el("span", "badge " + st, STATUS[st]));
     if (it.receipt_url && isHttps(it.receipt_url)) {
@@ -79,13 +79,14 @@
   }
 
   function initItems() {
-    var list = byId("needs-list"), lt = byId("long-term");
+    var list = byId("needs-list"), lt = byId("long-term"), got = byId("received-list");
     load("items").then(function (d) {
+      clear(got); (d.received || []).forEach(function (it) { got.appendChild(renderItem(it)); });
       clear(list); (d.items || []).forEach(function (it) { list.appendChild(renderItem(it)); });
       clear(lt); if (d.long_term) lt.appendChild(renderItem(d.long_term));
     }).catch(function () {
       var m = "Не удалось загрузить список. Он лежит в открытом файле data/items.json.";
-      clear(list); list.appendChild(el("li", "need", m)); clear(lt);
+      clear(list); list.appendChild(el("li", "need", m)); clear(lt); clear(got);
     });
   }
 
